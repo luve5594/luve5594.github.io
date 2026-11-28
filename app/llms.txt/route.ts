@@ -57,9 +57,6 @@ Every page is static HTML. The résumé is also published as JSON Resume.
 
 ${pages.join('\n')}
 
-## Writing
-
-${posts.join('\n')}
 
 ## Data
 

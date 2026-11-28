@@ -269,38 +269,15 @@ function splitDegree(
 }
 
 function buildEducation(): ResumeEducation[] {
-  return degrees.map((degree) => {
-    // Every course carries the university it was taken at; attach it to the
-    // degree from that school instead of listing courses in a section the
-    // schema has no room for. Matched whole rather than by containment: a
-    // substring test attaches every Stanford course to a second degree from a
-    // school whose name merely contains "Stanford", publishing the same
-    // coursework twice.
-    const schoolCourses = courses
-      .filter((course) => course.university === degree.school)
-      .filter((course) => {
-        // A second degree from one school would otherwise list the school's
-        // coursework under both, so there each course names its degree.
-        if (course.degree) return course.degree === degree.degree;
-        if (
-          degrees.filter(({ school }) => school === degree.school).length > 1
-        ) {
-          throw new Error(
-            `${course.number} at ${course.university} needs a "degree": the school has more than one`,
-          );
-        }
-        return true;
-      })
-      .map((course) => `${course.number} - ${course.title}`);
+  const schoolCourses = courses.map((course) => course.title);
 
-    return {
-      institution: degree.school,
-      url: degree.link,
-      ...splitDegree(degree.degree),
-      endDate: String(degree.year),
-      ...(schoolCourses.length > 0 ? { courses: schoolCourses } : {}),
-    };
-  });
+  return degrees.map((degree) => ({
+    institution: degree.school,
+    url: degree.link,
+    ...splitDegree(degree.degree),
+    endDate: String(degree.year),
+    ...(schoolCourses.length > 0 ? { courses: schoolCourses } : {}),
+  }));
 }
 
 /**
@@ -317,10 +294,7 @@ export function groupSkills(all: Skill[]) {
     name,
     skills: all
       .filter((skill) => skill.category.includes(name))
-      .sort(
-        (a, b) =>
-          b.competency - a.competency || a.title.localeCompare(b.title, 'en'),
-      ),
+      .sort((a, b) => a.title.localeCompare(b.title, 'en'))
   }));
 }
 

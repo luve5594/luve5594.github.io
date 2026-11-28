@@ -31,6 +31,7 @@ export interface Project {
    * This is project activity, not necessarily a public launch date.
    */
   date: string;
+  link?: string;
   /** ISO date project activity ended. Omitted on one-offs and live work. */
   endDate?: string;
   /**

@@ -29,13 +29,11 @@ export function knowledgeTier(competency: number): SkillTier {
  * a fainter tone on a dashed border for the last tier.
  */
 export default function SkillTag({ data }: SkillTagProps) {
-  const { competency, title } = data;
-  const tier = knowledgeTier(competency);
+  const { title } = data;
 
   return (
-    <li className={`skill-tag skill-tag--${tier}`}>
+    <li className="skill-tag">
       {title}
-      <span className="sr-only">{`, ${TIER_DESCRIPTION[tier]}`}</span>
     </li>
   );
 }
