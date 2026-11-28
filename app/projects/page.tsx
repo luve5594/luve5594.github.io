@@ -45,8 +45,7 @@ export default function ProjectsPage() {
         <header className="projects-header">
           <h1 className="page-title">{PAGE_TITLE}</h1>
           <p className="page-subtitle">
-            Work I have built, led, and contributed to, plus earlier student
-            projects.
+            Projects I have worked on or am currently working on.
           </p>
         </header>
 
@@ -81,7 +80,6 @@ export default function ProjectsPage() {
             </p>
           </div>
           <p className="projects-group-note">
-            Student projects, hackathons, and experiments, kept for the record.
           </p>
           <ol className="projects-register">
             {archive.map((project) => (

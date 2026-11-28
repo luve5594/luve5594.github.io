@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Courses from '@/components/Resume/Courses';
 import Education from '@/components/Resume/Education';
 import Experience from '@/components/Resume/Experience';
-import PrintButton from '@/components/Resume/PrintButton';
 import ResumeNav from '@/components/Resume/ResumeNav';
 import RunningHead from '@/components/Resume/RunningHead';
 import Skills from '@/components/Resume/Skills';
@@ -16,7 +15,6 @@ import { skills } from '@/data/resume/skills';
 import work from '@/data/resume/work';
 import { careerSpanYears } from '@/lib/career';
 import { createPageMetadata } from '@/lib/metadata';
-import { RESUME_JSON_PATH, RESUME_JSON_URL } from '@/lib/resumeJson';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
@@ -26,18 +24,11 @@ const resumeMetadata = createPageMetadata({
   path: '/resume/',
 });
 
-export const metadata: Metadata = {
-  ...resumeMetadata,
-  // The visible chip serves readers; the alternate lets tools discover the
-  // machine-readable document without scraping page copy. Keep the canonical
-  // that createPageMetadata already supplied when adding the new type.
-  alternates: {
-    ...resumeMetadata.alternates,
-    types: {
-      'application/json': RESUME_JSON_URL,
-    },
-  },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Resume',
+  description: `${AUTHOR_NAME}'s Resume.`,
+  path: '/resume/',
+});
 
 /** A URL as it should read on paper: no protocol, no `www.`, no trailing slash. */
 function displayUrl(url: string): string {
@@ -80,27 +71,19 @@ export default function ResumePage() {
               </span>
             </h1>
             <div className="resume-actions">
-              <PrintButton />
-              {/* Document-relative on purpose: /resume/ may live below a
-                  repository base path, while a root-relative href would escape
-                  it. ../resume.json resolves correctly in both deployments. */}
               <a
-                href={`..${RESUME_JSON_PATH}`}
+                href="../Lucas_Velyvis_General_Resume_Fa26.pdf"
+                download
                 className="button button-secondary button-compact"
-                title="JSON Resume"
-                aria-label="JSON Resume"
+                title="Download Resume"
+                aria-label="Download Resume PDF"
               >
-                JSON
+                Download PDF
               </a>
             </div>
           </div>
           <p className="resume-summary">
-            Engineering leader with a career spanning {careerSpan}+ years across
-            AI, security, and infrastructure. I’m currently a Member of the
-            Technical Staff at OpenAI, working on Promptfoo and other cyber
-            products. I help secure AI systems and use AI to find software
-            vulnerabilities. I co-founded Promptfoo before it joined OpenAI in
-            2026. Stanford MS, YC alum, previously VP Engineering.
+            
           </p>
           {/* Print-only, but real markup rather than CSS `content`, so it is
               selectable and linkable. Destinations come from shared contact

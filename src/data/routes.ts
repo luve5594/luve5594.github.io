@@ -26,19 +26,6 @@ const routes: Route[] = [
     path: '/projects',
   },
   {
-    label: 'Writing',
-    path: '/writing',
-  },
-  {
-    label: 'Speaking',
-    path: '/speaking',
-  },
-  {
-    label: 'Stats',
-    path: '/stats',
-    primary: false,
-  },
-  {
     label: 'Contact',
     path: '/contact',
   },

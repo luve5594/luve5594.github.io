@@ -20,8 +20,7 @@ export default function ContactPage() {
         <h1 className="page-title">Get in touch</h1>
         <EmailLink />
         <p className="contact-hint page-prose">
-          I usually respond within 24 hours. For speaking invitations, email is
-          best.
+          I respond within 24 hours.
         </p>
         <ContactIcons includeEmail={false} labelled />
       </section>

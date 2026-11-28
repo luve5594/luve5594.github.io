@@ -3,14 +3,11 @@ import type { Metadata } from 'next';
 import routes from '@/data/routes';
 import { RESUME_JSON_URL } from '@/lib/resumeJson';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
-import { getWritingItems } from '@/lib/writing';
 import { metadata as about } from '../about/page';
 import { metadata as contact } from '../contact/page';
 import { metadata as projects } from '../projects/page';
 import { metadata as resume } from '../resume/page';
-import { metadata as speaking } from '../speaking/page';
 import { metadata as stats } from '../stats/page';
-import { metadata as writing } from '../writing/page';
 
 export const dynamic = 'force-static';
 
@@ -20,9 +17,7 @@ const PAGES: Record<string, Metadata> = {
   '/contact': contact,
   '/projects': projects,
   '/resume': resume,
-  '/speaking': speaking,
   '/stats': stats,
-  '/writing': writing,
 };
 
 /** Link text in Markdown: brackets would end it early. */
@@ -52,21 +47,11 @@ export function GET() {
       return entry(route.label, `${SITE_URL}${route.path}/`, description);
     });
 
-  const items = getWritingItems();
-  const posts = items
-    .filter((item) => !item.isExternal)
-    .map((item) =>
-      entry(item.title, `${SITE_URL}${item.url}`, item.description),
-    );
-  const elsewhere = items
-    .filter((item) => item.isExternal)
-    .map((item) => entry(item.title, item.url, item.description));
-
   const body = `# ${AUTHOR_NAME}
 
 > ${SITE_DESCRIPTION}
 
-Every page is static HTML. The résumé is also published as JSON Resume, and the writing as an RSS feed.
+Every page is static HTML. The résumé is also published as JSON Resume.
 
 ## Pages
 
@@ -79,12 +64,7 @@ ${posts.join('\n')}
 ## Data
 
 ${entry('Résumé as JSON Resume', RESUME_JSON_URL, 'The résumé in the JSON Resume v1.0.0 schema')}
-${entry('RSS feed', `${SITE_URL}/feed.xml`, 'Posts and articles, newest first')}
 ${entry('Sitemap', `${SITE_URL}/sitemap.xml`)}
-
-## Optional
-
-${elsewhere.join('\n')}
 `;
 
   return new Response(body, {

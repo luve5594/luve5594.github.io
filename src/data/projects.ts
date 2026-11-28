@@ -14,21 +14,12 @@
  * updating an entry. Archive entries are maintained here directly. Public
  * destinations still need live-link review.
  */
-type ProjectStatus = 'shipped' | 'archive';
+type ProjectStatus = 'in-progress' | 'shipped' | 'archive';
 
 export interface Project {
   title: string;
   /** Role, venue, or one-line positioning. Rendered as a mono label. */
   subtitle?: string;
-  /**
-   * Public destination for the work. Entries without one are rendered as
-   * visibly inert rather than as cards that look clickable and are not.
-   */
-  link?: string;
-  /** Résumé role that backs a shipped entry's dates and numeric claims. */
-  sourceWork?: string;
-  /** Source repository backing a personal project's dates and description. */
-  sourceRepository?: string;
   /**
    * Screenshot, where one exists. Optional: the card and the register row are
    * both designed to read on type and rules alone, so a new entry does not
@@ -62,124 +53,85 @@ export interface Project {
  */
 const data: Project[] = [
   {
-    title: 'SF Run Club Index',
-    subtitle: 'Personal project',
-    link: 'https://mldangelo.github.io/run/',
-    sourceRepository: 'https://github.com/mldangelo/run',
-    // Repository created on November 8, 2026; dates render at month precision.
-    date: '2026-11-08',
-    ongoing: true,
-    desc: 'A searchable directory of running clubs, group runs, and races in San Francisco and nearby Bay Area communities. Filter by day, neighborhood, distance, and experience, with meeting details and links to organizer sources.',
-    status: 'shipped',
-  },
-  {
-    title: 'Codex Security',
-    subtitle: 'OpenAI',
-    link: 'https://openai.com/business/solutions/cybersecurity/',
-    sourceWork: 'OpenAI',
-    // Michael's involvement began with his OpenAI role. The public research
-    // preview launched three days earlier; month-precision UI shows Mar 2026.
-    date: '2026-03-09',
-    ongoing: true,
-    desc: 'Securing AI systems and applying AI to software security at OpenAI — using models to find and fix vulnerabilities in code.',
-    status: 'shipped',
-  },
-  {
-    title: 'Promptfoo',
-    subtitle: 'Co-founder & CTO through acquisition · Continued at OpenAI',
-    link: 'https://promptfoo.dev',
-    sourceWork: 'Promptfoo',
-    date: '2024-07-01',
-    ongoing: true,
-    desc: 'Started as a developer-first eval tool and grew into a platform for AI security, red-teaming, and compliance: evaluation framework, vulnerability scanning, static analysis, and automated red-teaming. Reached more than 350,000 developers, 130,000 monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.',
-    status: 'shipped',
-  },
-  {
-    title: 'Smile ID',
-    subtitle: 'VP Engineering & Head of AI',
-    link: 'https://smile.id',
-    sourceWork: 'Smile ID',
-    date: '2022-01-01',
-    endDate: '2024-07-01',
-    desc: 'ML-powered identity verification APIs used by banks, fintechs, and telcos across Africa. Re-architected inference to scale from 1,000 to more than 1M users per day, cutting job time from over 30 seconds to 7 seconds, and shipped a fraud detection product built on 1-N facial recognition.',
-    tech: ['AWS Lambda', 'Computer vision', 'Embeddings', 'Vector search'],
-    status: 'shipped',
-  },
-  {
-    title: 'Arthena',
-    subtitle: 'Co-founder & CTO',
-    link: 'https://www.ycombinator.com/companies/arthena',
-    sourceWork: 'Arthena',
-    date: '2014-01-01',
-    endDate: '2022-01-01',
-    desc: 'Quantitative art-investment platform backed by Anthemis, Foundation Capital, and Y Combinator. Built valuation models over irregularly sampled time series, plus the data pipelines and research tools behind them. Masterworks later acquired the company in 2023.',
-    tech: [
-      'Graph embeddings',
-      'Probabilistic forecasting',
-      'Online learning',
-      'Microservices',
-    ],
-    status: 'shipped',
-  },
-  {
-    title: 'Matroid',
-    subtitle: 'Co-founder',
-    link: 'https://matroid.com',
-    sourceWork: 'Matroid',
-    date: '2015-09-01',
-    endDate: '2016-06-01',
-    desc: 'Computer vision platform for creating and deploying detectors. Architected and built the initial platform for identifying objects, events, and patterns in video, and carried it through the seed round.',
-    tech: ['Computer vision'],
-    status: 'shipped',
-  },
-  {
-    title: 'Nearest Dollar',
-    subtitle: 'BVP Hackathon',
-    image: '/images/projects/nearestdollar.webp',
-    date: '2015-11-20',
-    desc: 'Connected to bank accounts to round up purchases and donate spare change to charity.',
-    tech: ['React', 'Node.js', 'Plaid API', 'MongoDB'],
-    status: 'archive',
-  },
-  {
-    title: 'Harvest',
-    subtitle: '3rd place at TechCrunch Disrupt SF',
-    link: 'https://devpost.com/software/harvest',
-    image: '/images/projects/harvest.webp',
-    date: '2015-09-20',
-    desc: 'Low-cost crop monitoring to catch irrigation leaks and nutrient deficiencies.',
-    tech: ['Python', 'Arduino', 'Computer vision', 'AWS'],
-    status: 'archive',
-  },
-  {
-    title: 'Space Potato',
-    subtitle: 'Kickstarter-funded weather balloon',
-    image: '/images/projects/spacepotato.webp',
-    date: '2015-06-28',
-    desc: 'Potato-powered weather balloon with cameras. Photos published in a coffee table book.',
-    tech: ['Hardware', 'GPS', 'Photography'],
-    status: 'archive',
-  },
-  {
-    title: 'Cat Detector',
-    subtitle: 'CNN for cat breed classification',
-    image: '/images/projects/catdetector.webp',
-    date: '2015-05-15',
-    desc: 'Classified 60,000+ cats across 80 breeds before server costs shut it down.',
-    // TensorFlow was not open-sourced until November 2015, six months after
-    // this project date. No primary source establishes a later port.
-    tech: ['Python', 'CNN', 'AWS'],
-    status: 'archive',
-  },
-  {
-    title: 'UB Nanosatellite Program',
-    subtitle: 'AFRL University Nanosatellite Program',
-    link: 'https://ubnl.space/glados/',
-    date: '2011-06-01',
-    endDate: '2012-05-01',
-    desc: 'Co-authored the grant to design and build a multi-spectral imaging satellite, designed its attitude determination and control, and led a 60-person student team through the development lifecycle.',
-    status: 'archive',
-  },
+  title: 'Senior Design – Low-EMI Enclosures',
+  subtitle: 'Project Manager',
+  date: '2026-08-01',
+  ongoing: true,
+  desc: 'Leading the design and experimental characterization of low-EMI enclosures. Developing 3D-printed prototypes with conductive coatings, investigating cavity resonances, apertures, and seams, and performing VNA-based shielding effectiveness measurements to compare enclosure materials and configurations.',
+  status: 'in-progress',
+},
+{
+  title: 'RISC-V Pipelined Processor',
+  subtitle: 'Computer Architecture Developer',
+  date: '2026-01-01',
+  ongoing: false,
+  desc: 'Designed and implemented a five-stage pipelined RISC-V processor in SystemVerilog. Developed modular datapath and control logic, instruction decoding, ALU operations, memory access, branch handling, pipeline forwarding, and hazard management. Verified processor functionality through simulation and waveform analysis.',
+  status: 'shipped',
+},
+{
+  title: 'Amenity Finder Web Application',
+  subtitle: 'Full Stack Software Developer',
+  date: '2026-01-01',
+  ongoing: false,
+  desc: 'Developed a community-driven amenity mapping platform using Node.js, Express.js, PostgreSQL, and the Google Maps API. Implemented secure authentication, interactive maps, user-generated locations and reviews, and AI-powered review summaries. Deployed using Docker, Supabase, and Render.',
+  status: 'shipped',
+},
+{
+  title: 'Embedded Blackjack Game System',
+  subtitle: 'Lead Software Developer',
+  date: '2025-08-01',
+  ongoing: false,
+  desc: 'Developed a fully playable Blackjack game in C on an STM32 microcontroller featuring real-time LCD graphics, interactive button controls, randomized card generation, and balance tracking. Implemented a modular game engine, event-driven state transitions, betting mechanics, and interrupt-based cheat-code detection.',
+  status: 'shipped',
+},
+{
+  title: 'Embedded MIDI Synthesizer',
+  subtitle: 'Embedded Systems Developer',
+  date: '2025-08-01',
+  ongoing: false,
+  desc: 'Developed an embedded MIDI synthesizer in RISC-V assembly capable of playing musical notes and melodies using sampled instrument waveforms. Implemented envelope processing, frequency scaling, semitone lookup tables, and real-time audio manipulation through low-level hardware interfaces and memory-mapped I/O.',
+  status: 'shipped',
+},
+{
+  title: 'Z3 Puzzle and Steiner Tree Solver',
+  subtitle: 'Constraint Solver Developer',
+  date: '2025-01-01',
+  ongoing: false,
+  desc: 'Developed SMT-based solvers in Python using the Z3 theorem prover to solve Hitori puzzles and rectilinear Steiner tree optimization problems. Implemented Boolean constraint encoding, graph connectivity, spanning tree generation, and optimization objectives, along with visualization and verification tools.',
+  status: 'shipped',
+},
+{
+  title: 'Bluetooth Closed-Loop Speed Control Robot',
+  subtitle: 'Lead Electrical Engineer',
+  date: '2025-01-01',
+  ongoing: false,
+  desc: 'Designed and built a Bluetooth-controlled mobile robot with closed-loop motor speed regulation. Characterized DC motor parameters, developed SPICE simulations, designed a custom 3.8 A BJT H-bridge and analog encoder conditioning circuit, and implemented an op-amp-based integral compensator. Integrated PWM control and Bluetooth communication using an Arduino Nano Every.',
+  status: 'shipped',
+},
+{
+  title: 'File System Simulator',
+  subtitle: 'Lead Software Developer',
+  date: '2024-08-01',
+  ongoing: false,
+  desc: 'Developed a Linux-style file system simulator in C using inode-based data structures to model files, directories, and hierarchical paths. Implemented Unix-inspired shell commands including pwd, ls, cd, and cat, along with recursive directory navigation, metadata management, and command parsing.',
+  status: 'shipped',
+},
+{
+  title: 'RF & IR Robot',
+  subtitle: 'Lead Electrical Engineer',
+  date: '2024-08-01',
+  ongoing: false,
+  desc: 'Designed and integrated a mobile robot supporting both radio-frequency and infrared wireless control. Developed custom PCB schematics and layouts, programmed Arduino-based control logic, and validated individual hardware modules before completing system-level integration.',
+  status: 'shipped',
+},
+{
+  title: 'Physical Braille Reader Device',
+  subtitle: 'Electrical Design Engineer & Presentation Designer',
+  date: '2023-08-01',
+  ongoing: false,
+  desc: 'Developed an assistive device that detects physical Braille characters and translates them into spoken English. Integrated mechanical switches, a rotary encoder, Arduino-based sensing, and a custom 3D-printed enclosure. Refined the prototype through iterative hardware testing, manufacturing, and design reviews.',
+  status: 'shipped',
+},
 ];
 
 export default data;

@@ -1,119 +1,77 @@
 export interface Skill {
   title: string;
-  competency: number;
   category: string[];
 }
 
 const skills: Skill[] = [
-  // Languages
+  // Software
+  {
+    title: 'C',
+    category: ['Software'],
+  },
+  {
+    title: 'C++',
+    category: ['Software'],
+  },
+  {
+    title: 'Verilog',
+    category: ['Software'],
+  },
+  {
+    title: 'Vivado',
+    category: ['Software'],
+  },
+  {
+    title: 'MATLAB',
+    category: ['Software'],
+  },
   {
     title: 'Python',
-    competency: 5,
-    category: ['Languages'],
+    category: ['Software'],
   },
   {
-    title: 'TypeScript',
-    competency: 5,
-    category: ['Languages'],
+    title: 'CAD',
+    category: ['Software'],
   },
   {
-    title: 'SQL',
-    competency: 4,
-    category: ['Databases'],
-  },
-  // AI & LLM
-  {
-    title: 'AI Agents',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'Altium Designer',
+    category: ['Software'],
   },
   {
-    title: 'LLM Evaluation',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'LTSpice',
+    category: ['Software'],
   },
   {
-    title: 'AI Red-teaming',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'SIMetrix',
+    category: ['Software'],
   },
   {
-    title: 'LLM APIs',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'Laser Cutting',
+    category: ['Hardware'],
   },
   {
-    title: 'RAG',
-    competency: 4,
-    category: ['ML Engineering'],
+    title: 'Soldering',
+    category: ['Hardware'],
   },
   {
-    title: 'Prompt Engineering',
-    competency: 4,
-    category: ['ML Engineering'],
+    title: 'Construction and Manufacturing',
+    category: ['Hardware'],
   },
   {
-    title: 'Vector Databases',
-    competency: 4,
-    category: ['Databases'],
+    title: 'Digital and Analog Circuit Design',
+    category: ['Hardware'],
   },
   {
-    title: 'PyTorch',
-    competency: 4,
-    category: ['ML Engineering'],
+    title: 'Electrical Test Design',
+    category: ['Hardware'],
   },
   {
-    title: 'Pandas',
-    competency: 5,
-    category: ['ML Engineering'],
-  },
-  // Web Development
-  {
-    title: 'Node.js',
-    competency: 5,
-    category: ['Web Development'],
+    title: 'PCB Design and Assembly',
+    category: ['Hardware'],
   },
   {
-    title: 'FastAPI',
-    competency: 4,
-    category: ['Web Development'],
-  },
-  {
-    title: 'Next.js',
-    competency: 3,
-    category: ['Web Development'],
-  },
-  // Databases
-  {
-    title: 'PostgreSQL',
-    competency: 4,
-    category: ['Databases'],
-  },
-  {
-    title: 'Redis',
-    competency: 3,
-    category: ['Databases'],
-  },
-  // Infrastructure
-  {
-    title: 'AWS',
-    competency: 4,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Docker',
-    competency: 4,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Kubernetes',
-    competency: 3,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Observability',
-    competency: 4,
-    category: ['Infrastructure'],
+    title: 'Harness Design and Assembly',
+    category: ['Hardware'],
   },
 ];
 
